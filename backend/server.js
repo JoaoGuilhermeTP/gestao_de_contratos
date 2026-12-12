@@ -36,18 +36,63 @@ app.get("/api/status", (req, res) => {
   res.json({ message: "O backend está rodando perfeitamente com PostgreSQL!" });
 });
 
+
+const UNIQUE_CONSTRAINT_MESSAGES = {
+  fornecedores_cpf_cnpj_key: "Já existe um fornecedor cadastrado com este CPF/CNPJ.",
+  servidores_registro_funcional_key: "Já existe um servidor cadastrado com este registro funcional.",
+  secretarias_nome_secretaria_key: "Já existe uma secretaria cadastrada com este nome.",
+  secretarias_sigla_secretaria_key: "Já existe uma secretaria cadastrada com esta sigla.",
+};
+
+const POSTGRES_ERRORS = {
+  "23505": (err) => ({
+    status: 409,
+    error:
+      UNIQUE_CONSTRAINT_MESSAGES[err.constraint] ||
+      "Já existe um registro cadastrado com esses dados.",
+  }),
+  "23503": (err, req) => ({
+    status: 409,
+    error:
+      req.method === "DELETE"
+        ? "Não é possível excluir este registro pois existem outros registros vinculados a ele."
+        : "O registro relacionado informado não existe.",
+  }),
+  "22P02": () => ({
+    status: 400,
+    error: "Formato de dado inválido na requisição.",
+  }),
+  "23502": () => ({
+    status: 400,
+    error: "Campos obrigatórios não foram preenchidos.",
+  }),
+};
+
 // Central error handler (catches any error thrown in routes or services)
 app.use((err, req, res, next) => {
+  if (res.headersSent) {
+    return next(err);
+  }
+
+  // Malformed JSON sent in request body
+  if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
+    return res.status(400).json({ error: "JSON inválido no corpo da requisição." });
+  }
+
+  // Known PostgreSQL error codes
+  if (err.code && POSTGRES_ERRORS[err.code]) {
+    const { status, error } = POSTGRES_ERRORS[err.code](err, req);
+    return res.status(status).json({ error });
+  }
+
+  // Expected application errors thrown by services (e.g., 400, 404)
+  if (err.status && err.status < 500) {
+    return res.status(err.status).json({ error: err.message });
+  }
+
+  // Unexpected 5xx errors: log server-side, hide internal details from client
   console.error(err);
-
-  const postgressStatus = {
-    "23505": 409,
-    "23503": 409,
-    "22P02": 400,
-  };
-
-  const status = err.status || postgressStatus[err.code] || 500;
-  res.status(status).json({error: err.message || "Erro interno no servidor"});
+  return res.status(500).json({ error: "Erro interno no servidor." });
 });
 
 app.listen(PORT, "0.0.0.0", () => {
