@@ -58,27 +58,20 @@ export const useContratoStore = create((set) => ({
       // Send PUT request
       const response = await fetch(`/api/contratos/${id}`, {
         method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          ...contratoAtualizado,
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...contratoAtualizado }),
       });
-      // Update state
-      if (response.ok) {
-        set((state) => ({
-          contratos: state.contratos.map((contrato) => {
-            if (contrato.id === id) {
-              return contratoAtualizado;
-            } else {
-              return contrato;
-            }
-          }),
-        }));
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || "Erro ao editar o contrato.");
       }
+      set((state) => ({
+        contratos: state.contratos.map((contrato) => (contrato.id === id ? data : contrato)),
+      }));
+      return data;
     } catch (error) {
       console.error("Erro ao editar o contrato: ", error);
+      throw error;
     } finally {
       set({ loading: false });
     }

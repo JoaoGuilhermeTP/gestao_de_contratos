@@ -15,11 +15,16 @@ export default function EditarContratoPage() {
   const contrato = contratos.find((contrato) => contrato.id === Number(id));
   const editarContrato = useContratoStore((state) => state.editarContrato);
   const [edited, setEdited] = useState(contrato);
+  const [errors, setErrors] = useState({});
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    editarContrato(Number(id), edited);
-    navigate(`/contratos/${id}`);
+    try {
+      awaiteditarContrato(Number(id), edited);
+      navigate(`/contratos/${id}`);
+    } catch (error) {
+      setErrors({ submit: error.message || "Não foi possível editar o contrato." });
+    }
   };
 
   return (
@@ -191,8 +196,9 @@ export default function EditarContratoPage() {
               }
             />
           </label>
-          
+
           <div className="detail-form-actions">
+            {errors.submit && <span className="form-error">{errors.submit}</span>}
             <Link to={`/contratos/${contrato.id}`}>
               <button className="button-secondary">Cancelar</button>
             </Link>

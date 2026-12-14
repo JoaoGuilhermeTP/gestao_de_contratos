@@ -5,6 +5,7 @@ import { findById } from "../repositories/ataRepository.js";
 function createError(status, message) {
   const error = new Error(message);
   error.status = status;
+  console.log(error);
   return error;
 }
 
@@ -70,6 +71,9 @@ async function validateAndNormalizeContrato(dados) {
 
   if (ata_id) {
     const ata = await findById(ata_id);
+    if (!ata) {
+      throw createError(404, "Ata de Registro de Preços não encontrada.");
+    }
     if (ata.objeto !== objeto) {
       throw createError(400, "O objeto do contrato deve corresponder ao objeto da Ata de Registro de Preços da qual ele se originou")
     };
@@ -118,7 +122,7 @@ export async function criarContrato(dados) {
 
 export async function atualizarContrato(id, dados) {
   const contratoId = validateId(id);
-  const dadosValidados = validateAndNormalizeContrato(dados);
+  const dadosValidados = await validateAndNormalizeContrato(dados);
 
   const contratoAtualizado = await contratoRepository.update(contratoId, dadosValidados);
 
