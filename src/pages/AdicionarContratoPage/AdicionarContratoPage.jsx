@@ -24,7 +24,7 @@ export default function AddContratoForm() {
     if (validateForm(novoContrato, setErrors)) {
       const contratoCriado = await addContrato({
         ...novoContrato,
-        ata_id: novoContrato.ata_id ? Number(novoContrato.ata_id) : null,
+        ata_id: novoContrato.ata_id ? Number(novoContrato.ata_id) : "",
         ano: Number(novoContrato.ano),
         fornecedor_id: Number(novoContrato.fornecedor_id),
         procedimento_id: Number(novoContrato.procedimento_id),
@@ -65,24 +65,24 @@ export default function AddContratoForm() {
           <select
             value={novoContrato.ata_id}
             onChange={(e) => {
-              const ataId = Number(e.target.value);
-              const ataSelecionada = atas.find((ata) => (ata.id = ataId));
+              const ataId = e.target.value ? Number(e.target.value) : "";
+              const ataSelecionada = atas.find((ata) => ata.id === ataId);
               setNovoContrato({
                 ...novoContrato,
-                ata_id: Number(e.target.value),
+                ata_id: ataId,
                 objeto: ataSelecionada?.objeto ?? "",
                 fornecedor_id: ataSelecionada?.fornecedor_id ?? "",
-                procedimento_id: ataSelecionada?.procedimento_id?? "",
+                procedimento_id: ataSelecionada?.procedimento_id ?? "",
               });
             }}
           >
-            <option value="" disabled>
-              Selecione um termo de ata
+            <option value="">
+              Sem Ata de Registro de Preços
             </option>
 
             {atas.map((ata) => (
               <option key={ata.id} value={ata.id}>
-                {ata.numero}/{ata.ano} - {fornecedores.find((fornecedor) => fornecedor.id === ata.id).razao_social}
+                {ata.numero}/{ata.ano} - {fornecedores.find((fornecedor) => fornecedor.id === ata.fornecedor_id).razao_social}
               </option>
             ))}
           </select>
@@ -126,7 +126,7 @@ export default function AddContratoForm() {
           Objeto
           <input
             type="text"
-            disabled={novoContrato.id}
+            disabled={Boolean(novoContrato.ata_id)}
             value={novoContrato.objeto}
             onChange={(e) =>
               setNovoContrato({
@@ -143,7 +143,7 @@ export default function AddContratoForm() {
           Fornecedor
           <select
             value={novoContrato.fornecedor_id}
-            disabled={novoContrato.ata_id}
+            disabled={Boolean(novoContrato.ata_id)}
             onChange={(e) =>
               setNovoContrato({
                 ...novoContrato,
@@ -169,7 +169,7 @@ export default function AddContratoForm() {
           Procedimento
           <select
             value={novoContrato.procedimento_id}
-            disabled={novoContrato.ata_id}
+            disabled={Boolean(novoContrato.ata_id)}
             onChange={(e) =>
               setNovoContrato({
                 ...novoContrato,
@@ -187,7 +187,7 @@ export default function AddContratoForm() {
               </option>
             ))}
           </select>
-          {errors.ata_id && <span className="form-error">{errors.ata_id}</span>}
+          {errors.procedimento_id && <span className="form-error">{errors.procedimento_id}</span>}
         </label>
 
         {/* Status */}
