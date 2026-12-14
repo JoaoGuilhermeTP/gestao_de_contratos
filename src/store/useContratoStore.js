@@ -3,7 +3,6 @@ import { create } from "zustand";
 export const useContratoStore = create((set) => ({
   // 1. Initial State
   contratos: [],
-  fornecedores: [],
   loading: false,
 
   // 2. Actions
@@ -12,11 +11,16 @@ export const useContratoStore = create((set) => ({
   fetchContratos: async () => {
     set({ loading: true });
     try {
-      const res = await fetch("/api/contratos");
-      const data = await res.json();
+      const response = await fetch("/api/contratos");
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || "Erro ao buscar contratos.");
+      }
       set({ contratos: data });
+      return data;
     } catch (error) {
       console.error("Erro ao buscar contratos: ", error);
+      throw error;
     } finally {
       set({ loading: false });
     }
@@ -37,16 +41,17 @@ export const useContratoStore = create((set) => ({
           prorrogavel: isProrrogavel,
         }),
       });
-
-      if (response.ok) {
-        const contratoCriado = await response.json();
-        set((state) => ({
-          contratos: [...state.contratos, contratoCriado],
-        }));
-        return contratoCriado;
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || "Erro ao adicionar contrato.");
       }
+      set((state) => ({
+        contratos: [...state.contratos, data],
+      }));
+      return data;
     } catch (error) {
       console.error("Erro ao adicionar contrato: ", error);
+      throw error;
     } finally {
       set({ loading: false });
     }
@@ -58,27 +63,20 @@ export const useContratoStore = create((set) => ({
       // Send PUT request
       const response = await fetch(`/api/contratos/${id}`, {
         method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          ...contratoAtualizado,
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...contratoAtualizado }),
       });
-      // Update state
-      if (response.ok) {
-        set((state) => ({
-          contratos: state.contratos.map((contrato) => {
-            if (contrato.id === id) {
-              return contratoAtualizado;
-            } else {
-              return contrato;
-            }
-          }),
-        }));
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || "Erro ao editar o contrato.");
       }
+      set((state) => ({
+        contratos: state.contratos.map((contrato) => (contrato.id === id ? data : contrato)),
+      }));
+      return data;
     } catch (error) {
       console.error("Erro ao editar o contrato: ", error);
+      throw error;
     } finally {
       set({ loading: false });
     }
@@ -91,16 +89,16 @@ export const useContratoStore = create((set) => ({
       const response = await fetch(`/api/contratos/${id}`, {
         method: "DELETE",
       });
-
-      if (response.ok) {
-        set((state) => ({
-          contratos: state.contratos.filter((contrato) => contrato.id !== id),
-        }));
-      } else {
-        console.error("Falha ao deletar o contrato no banco de dados.");
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.error || "Erro ao deletar contrato.");
       }
+      set((state) => ({
+        contratos: state.contratos.filter((contrato) => contrato.id !== id),
+      }));
     } catch (error) {
       console.error("Erro ao deletar contrato: ", error);
+      throw error;
     } finally {
       set({ loading: false });
     }

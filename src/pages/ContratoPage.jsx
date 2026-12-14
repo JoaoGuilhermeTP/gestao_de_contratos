@@ -16,13 +16,13 @@ export default function ContratoPage() {
 
   // Get this contract and fornecedor
   const contrato = contratos.find((contrato) => contrato.id === Number(id));
-  const fornecedor = fornecedores.find((fornecedor) => fornecedor.id === Number(contrato?.fornecedor_id));
-  const procedimento = procedimentos.find((procedimento) => procedimento.id === contrato.procedimento_id);
 
   // Guard clause: if contract is deleted or not found, stop rendering
   if (!contrato) {
     return <Navigate to="/contratos" replace />;
   }
+  const fornecedor = fornecedores.find((fornecedor) => fornecedor.id === Number(contrato?.fornecedor_id));
+  const procedimento = procedimentos.find((procedimento) => procedimento.id === contrato.procedimento_id);
 
   const handleDelete = (contractId) => {
     deletarContrato(contractId);
