@@ -1,5 +1,6 @@
 import { pool } from "../db/database.js";
 
 export async function listarProcessos() {
-  return processoRepository.findAll();
+  const { rows } = await pool.query("SELECT * FROM processos");
+  return rows;
 }

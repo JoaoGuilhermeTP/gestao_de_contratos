@@ -2,12 +2,14 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useContratoStore } from "../../store/useContratoStore";
 import { useFornecedorStore } from "../../store/useFornecedorStore";
+import { useProcedimentoStore } from "../../store/useProcedimentoStore";
 import { useAtaStore } from "../../store/useAtaStore";
 import { formatDate, formatCurrency } from "../../helper_functions/helper";
 
 export default function TabelaAtas({ fornecedorId }) {
   const todasAsAtas = useAtaStore((state) => state.atas);
   const fornecedores = useFornecedorStore((state) => state.fornecedores);
+  const procedimentos = useProcedimentoStore((state) => state.procedimentos);
 
   const atas = fornecedorId ? todasAsAtas.filter((ata) => ata.fornecedor_id === Number(fornecedorId)) : todasAsAtas;
 
@@ -45,30 +47,31 @@ export default function TabelaAtas({ fornecedorId }) {
                   <th>Fornecedor</th>
                   <th>Procedimento</th>
                   <th>Status</th>
-                  <th>Valor Global</th>
                   <th>Assinatura</th>
                   <th>Término</th>
                 </tr>
               </thead>
               <tbody>
-                {atas.map((ata) => (
-                  <tr key={ata.id}>
-                    <td>
-                      {/* <Link to={`/contratos/${contrato.id}`}> */}
+                {atas.map((ata) => {
+                  const procedimento = procedimentos.find((procedimento) => procedimento.id === ata.procedimento_id);
+                  return (
+                    <tr key={ata.id}>
+                      <td>
+                        {/* <Link to={`/contratos/${contrato.id}`}> */}
                         {ata.numero}/{ata.ano}
-                      {/* </Link> */}
-                    </td>
-                    <td className="contract-text-cell">{ata.objeto}</td>
-                    <td className="contract-text-cell">
-                      <Link to={`/fornecedor/${ata.fornecedor_id}`}>{fornecedores.find((fornecedor) => fornecedor.id === ata.fornecedor_id).razao_social}</Link>
-                    </td>
-                    <td className="contract-text-cell">{ata.procedimento_id}</td>
-                    <td className="contract-text-cell">{ata.status}</td>
-                    <td>{formatCurrency(ata.valor_global)}</td>
-                    <td>{formatDate(ata.data_de_assinatura)}</td>
-                    <td>{formatDate(ata.data_de_termino)}</td>
-                  </tr>
-                ))}
+                        {/* </Link> */}
+                      </td>
+                      <td className="contract-text-cell">{ata.objeto}</td>
+                      <td className="contract-text-cell">
+                        <Link to={`/fornecedor/${ata.fornecedor_id}`}>{fornecedores.find((fornecedor) => fornecedor.id === ata.fornecedor_id).razao_social}</Link>
+                      </td>
+                      <td className="contract-text-cell">{procedimento.modalidade} {procedimento.numero}/{procedimento.ano}</td>
+                      <td className="contract-text-cell">{ata.status}</td>
+                      <td>{formatDate(ata.data_assinatura)}</td>
+                      <td>{formatDate(ata.data_validade)}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
