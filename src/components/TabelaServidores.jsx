@@ -22,8 +22,8 @@ export default function TabelaServidores() {
     const matchNome = !filtros.nome || servidor.nome.toLowerCase().includes(filtros.nome.toLowerCase());
     const matchRegistroFuncional = !filtros.registro_funcional || servidor.registro_funcional.toLowerCase().includes(filtros.registro_funcional.toLowerCase());
     const matchCargo = !filtros.cargo || servidor.cargo.toLowerCase().includes(filtros.cargo.toLowerCase());
-    const matchEmail = !filtros.email || servidor.email.toLowerCase().includes(filtros.email.toLowerCase());
-    const matchTelefone = !filtros.telefone || servidor.telefone.toLowerCase().includes(filtros.telefone.toLowerCase());
+    const matchEmail = !filtros.email || (servidor.email ?? "").toLowerCase().includes(filtros.email.toLowerCase());
+    const matchTelefone = !filtros.telefone || (servidor.telefone ?? "").toLowerCase().includes(filtros.telefone.toLowerCase());
 
     // Only keep the contract if ALL active filters match
     return matchSecretariaId && matchNome && matchRegistroFuncional && matchCargo && matchEmail && matchTelefone;
@@ -61,7 +61,7 @@ export default function TabelaServidores() {
               <tbody>
               {servidoresFiltrados.map((servidor) => (
                 <tr key={servidor.id}>
-                  <td className="supplier-text-cell">{secretarias.find((secretaria) => secretaria.id === servidor.secretaria_id).nome_secretaria}</td>
+                  <td className="supplier-text-cell">{secretarias.find((secretaria) => secretaria.id === servidor.secretaria_id)?.nome_secretaria ?? "Secretaria não encontrada"}</td>
                   <td className="supplier-text-cell">
                     <Link to={`/servidor/${servidor.id}`}>{servidor.nome}</Link>
                   </td>

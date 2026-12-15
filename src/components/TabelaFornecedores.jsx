@@ -19,14 +19,14 @@ export default function TabelaFornecedores() {
   });
 
   const fornecedoresFiltrados = fornecedores.filter((fornecedor) => {
-    const matchTipo = !filtros.tipo || fornecedor.tipo.includes(filtros.tipo);
+    const matchTipo = !filtros.tipo || fornecedor.tipo.toLowerCase().includes(filtros.tipo.toLowerCase());
     const matchRazaoSocial = !filtros.razao_social || fornecedor.razao_social.toLowerCase().includes(filtros.razao_social.toLowerCase());
-    const matchNomeFantasia = !filtros.nome_fantasia || fornecedor.nome_fantasia.toLowerCase().includes(filtros.nome_fantasia.toLowerCase());
+    const matchNomeFantasia = !filtros.nome_fantasia || (fornecedor.nome_fantasia ?? "").toLowerCase().includes(filtros.nome_fantasia.toLowerCase());
     const matchCpfCnpj = !filtros.cpf_cnpj || fornecedor.cpf_cnpj.toLowerCase().includes(filtros.cpf_cnpj.toLowerCase());
     const matchCidade = !filtros.cidade || fornecedor.cidade.toLowerCase().includes(filtros.cidade.toLowerCase());
-    const matchEstado = !filtros.estado || String(fornecedor.estado) === filtros.estado;
-    const matchRepresentante = !filtros.representante_legal || String(fornecedor.representante_legal ?? "").toLowerCase().includes(filtros.representante_legal.toLowerCase());
-    const matchStatus = !filtros.status || String(fornecedor.status) === filtros.status;
+    const matchEstado = !filtros.estado || fornecedor.estado.toLowerCase().includes(filtros.estado.toLowerCase());
+    const matchRepresentante = !filtros.representante_legal || (fornecedor.representante_legal ?? "").toLowerCase().includes(filtros.representante_legal.toLowerCase());
+    const matchStatus = !filtros.status || fornecedor.status.toLowerCase().includes(filtros.status.toLocaleLowerCase())
     // Only keep the contract if ALL active filters match
     return matchTipo && matchRazaoSocial && matchNomeFantasia && matchCpfCnpj && matchCidade && matchEstado && matchRepresentante && matchStatus;
   });
