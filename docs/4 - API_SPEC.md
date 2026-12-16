@@ -1,6 +1,6 @@
 # Especificação da API REST — Gestão de Contratos (v1.0)
 
-Este documento define o contrato de comunicação entre o frontend (React/Zustand) e o backend (Node.js/Express) para as 13 entidades do banco de dados PostgreSQL.
+Este documento define o **contrato-alvo** de comunicação entre o frontend (React/Zustand) e o backend (Node.js/Express) para as 13 entidades do banco de dados PostgreSQL. Nem todos os endpoints especificados abaixo estão implementados ainda; a cobertura existente está resumida a seguir.
 
 ---
 
@@ -15,6 +15,24 @@ Este documento define o contrato de comunicação entre o frontend (React/Zustan
 * **Padrão de Rotas Aninhadas vs. Diretas (Entidades Filhas):**
   * Para **listar** e **criar** registros dependentes de um pai, usam-se rotas aninhadas (ex.: `GET /api/contratos/:contratoId/alteracoes` e `POST /api/contratos/:contratoId/alteracoes`).
   * Para **editar** e **excluir** um registro específico pelo seu próprio `id`, usam-se rotas diretas (ex.: `PUT /api/alteracoes-contratuais/:id` e `DELETE /api/alteracoes-contratuais/:id`).
+
+### Implementação Atual
+
+Rotas atualmente registradas em `backend/server.js` e nos módulos de `backend/routes/`:
+
+| Recurso | Endpoints implementados |
+|---|---|
+| Secretarias | `GET /api/secretarias`, `GET /api/secretarias/:id`, `POST /api/secretarias`, `PUT /api/secretarias/:id`, `DELETE /api/secretarias/:id` |
+| Servidores | `GET /api/servidores`, `POST /api/servidores`, `PUT /api/servidores/:id`, `DELETE /api/servidores/:id` |
+| Fornecedores | `GET /api/fornecedores`, `POST /api/fornecedores`, `PUT /api/fornecedores/:id`, `GET /api/fornecedores/:fornecedorId/documentos`, `POST /api/fornecedores/:fornecedorId/documentos` |
+| Documentos | `GET /api/documentos`, `POST /api/documentos` |
+| Contratos | `GET /api/contratos`, `GET /api/contratos/:id`, `POST /api/contratos`, `PUT /api/contratos/:id`, `DELETE /api/contratos/:id` |
+| Atas | `GET /api/atas` |
+| Processos | `GET /api/processos` |
+| Procedimentos | `GET /api/procedimentos` |
+| Status | `GET /api/status` |
+
+Embora as operações de CRUD de secretarias estejam disponíveis, `secretario_titular_id` ainda é validado como obrigatório pelo serviço. Permitir sua omissão ou remoção, conforme `RF-03`, continua pendente. As demais rotas descritas nesta especificação são planejadas e não devem ser consideradas disponíveis até serem adicionadas ao backend.
 
 ### Códigos HTTP e Formato de Erro (`RNF-02`)
 
