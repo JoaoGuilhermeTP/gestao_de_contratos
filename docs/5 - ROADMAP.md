@@ -17,7 +17,7 @@ Todo o trabalho diário é guiado pelo quadro Kanban **`Gestão de Contratos —
 
 #### Fase 1 — Iniciar a Tarefa
 1. No GitHub Projects, arraste **apenas 1 cartão** de `Todo` para `In Progress`.
-2. Abra a Issue, revise a checklist e consulte os requisitos/rotas correspondentes em `docs/REQUIREMENTS.md`, `docs/USE_CASES.md` e `docs/API_SPEC.md`.
+2. Abra a Issue, revise a checklist e consulte os requisitos/rotas correspondentes em `docs/2 - REQUIREMENTS.md`, `docs/3 - USE_CASES.md` e `docs/4 - API_SPEC.md`.
 3. No terminal do VS Code, atualize a `main` e crie uma branch exclusiva para a Issue:
 
 ```bash
@@ -106,7 +106,8 @@ Quando todas as Issues da Milestone atual estiverem em `Done`:
 **Objetivo:** Fechar 100% do CRUD de Secretarias e Servidores, estabelecendo o padrão limpo de páginas, formulários e confirmação de exclusão.
 
 - [ ] **M1-01 — CRUD completo de Secretarias no Backend (`RF-01`, `RF-03`, `RN-01`)**
-  * Implementar `findById`, `create`, `update` (incluindo `secretario_titular_id`) e `remove` em `secretariaRepository.js`, `secretariaService.js` e `routes/secretarias.js`.
+  * CRUD (`findById`, `create`, `update` incluindo `secretario_titular_id`, e `remove`) já implementado em `secretariaRepository.js`, `secretariaService.js` e `routes/secretarias.js`.
+  * Pendente: permitir `secretario_titular_id` ausente ou nulo para atender à atribuição opcional e remoção do titular previstas em `RF-03`.
 - [ ] **M1-02 — CRUD completo de Secretarias no Frontend (`RF-01`, `RF-03`)**
   * Expandir `useSecretariaStore.js` com `addSecretaria`, `editarSecretaria` e `deletarSecretaria`.
   * Criar `SecretariasPage`, `SecretariaPage`, `AdicionarSecretariaPage`, `EditarSecretariaPage` (com `<select>` de `servidores` para `secretario_titular_id`) e adicionar link na `NavBar.jsx`.
@@ -193,5 +194,5 @@ Quando todas as Issues da Milestone atual estiverem em `Done`:
   * Revisar consistência de formatação de datas (`DD/MM/AAAA`), valores (`R$`), mensagens de estado vazio e confirmação em todas as ações de exclusão (`RNF-05`, `RNF-06`).
   * Garantir `npm run lint` e `npm run build` sem erros ou avisos.
 - [ ] **M6-02 — Documentação Final e Tag `v1.0.0`**
-  * Atualizar `README.md` com a arquitetura completa, lista atualizada das 13 entidades/rotas, prints da aplicação e links para a pasta `/docs` (`SCOPE.md`, `REQUIREMENTS.md`, `USE_CASES.md`, `API_SPEC.md`, `ROADMAP.md`).
+  * Atualizar `README.md` com a arquitetura completa, lista atualizada das 13 entidades/rotas, prints da aplicação e links para a pasta `/docs` (`1 - SCOPE.md`, `2 - REQUIREMENTS.md`, `3 - USE_CASES.md`, `4 - API_SPEC.md`, `5 - ROADMAP.md`).
   * Testar todo o fluxo ponta a ponta após rodar `npm run seed` e criar a release `v1.0.0` no GitHub.
