@@ -54,6 +54,17 @@ export async function listarServidores() {
   return servidorRepository.findAll();
 }
 
+export async function buscarServidorPorId(id) {
+  const servidorId = validateId(id);
+  const servidor = await servidorRepository.findById(servidorId);
+
+  if (!servidor) {
+    throw createError(404, "Servidor não encontrado.");
+  }
+
+  return servidor;
+}
+
 export async function criarServidor(dados) {
   const dadosValidados = validateAndNormalizeServidor(dados);
   return servidorRepository.create(dadosValidados);
