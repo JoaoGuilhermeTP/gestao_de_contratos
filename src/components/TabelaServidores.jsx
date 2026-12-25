@@ -38,6 +38,20 @@ export default function TabelaServidores() {
           <div className="filter-panel">
             <h3>Filtrar servidores</h3>
             <div className="filter-grid supplier-filter-grid">
+              <select
+                aria-label="Filtrar por secretaria"
+                value={filtros.secretaria_id}
+                onChange={(event) =>
+                  setFiltros({ ...filtros, secretaria_id: event.target.value })
+                }
+              >
+                <option value="">Todas as secretarias</option>
+                {secretarias.map((secretaria) => (
+                  <option key={secretaria.id} value={secretaria.id}>
+                    {secretaria.sigla_secretaria} - {secretaria.nome_secretaria}
+                  </option>
+                ))}
+              </select>
               <input type="text" placeholder="Nome do servidor" value={filtros.nome} onChange={(e) => setFiltros({ ...filtros, nome: e.target.value })} />
               <input type="text" placeholder="Registro" value={filtros.registro_funcional} onChange={(e) => setFiltros({ ...filtros, registro_funcional: e.target.value })} />
               <input type="text" placeholder="Cargo" value={filtros.cargo} onChange={(e) => setFiltros({ ...filtros, cargo: e.target.value })} />

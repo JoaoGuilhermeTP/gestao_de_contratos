@@ -100,7 +100,9 @@ export const useServidorStore = create((set) => ({
 
       if (!response.ok) {
         const data = await response.json().catch(() => ({}));
-        throw new Error(data.error || "Erro ao deletar servidor.");
+        const error = new Error(data.error || "Erro ao deletar servidor.");
+        error.status = response.status;
+        throw error;
       }
 
       set((state) => ({
