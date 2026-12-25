@@ -90,12 +90,12 @@ Quando todas as Issues da Milestone atual estiverem em `Done`:
 - [X] **M0-01 — Middleware global de erros PostgreSQL (`RNF-02`, `RN-06`)**
   * Atualizar o error handler em `backend/server.js` para mapear códigos do PostgreSQL: `23505` (`409 Conflict` — duplicidade), `23503` (`409 Conflict` — registro com vínculos ativos na exclusão ou FK inexistente) e `22P02` (`400 Bad Request`).
   * Corrigir o script `"seed"` em `package.json` para `node backend/db/seed.js`.
-- [ ] **M0-02 — Corrigir bugs críticos de Contratos (Backend e Frontend)**
+- [X] **M0-02 — Corrigir bugs críticos de Contratos (Backend e Frontend)**
   * Adicionar `await` em `atualizarContrato` e verificar existência da ata em `backend/services/contratoService.js`.
   * Corrigir `AdicionarContratoPage.jsx` (`ata.id === ataId`, `fornecedor.id === ata.fornecedor_id`, `disabled={Boolean(novoContrato.ata_id)}`, `errors.procedimento_id` e opção para desvincular ata).
   * Corrigir ordem do guard `if (!contrato)` em `ContratoPage.jsx`.
   * Padronizar `useContratoStore.js` para propagar erros da API (`throw new Error(...)`) e usar o objeto retornado pelo servidor no `PUT` (removendo estado morto `fornecedores: []`).
-- [ ] **M0-03 — Corrigir bugs de filtros e tabela de Atas**
+- [X] **M0-03 — Corrigir bugs de filtros e tabela de Atas**
   * Proteger campos opcionais (`null`) contra `.toLowerCase()` em `TabelaFornecedores.jsx` e `TabelaServidores.jsx`, e usar *optional chaining* nas buscas por relacionamento (`.find(...)?.campo`).
   * Corrigir colunas de `TabelaAtas.jsx` (`data_assinatura` e `data_validade`, removendo `valor_global` inexistente na tabela).
   * Corrigir `backend/repositories/processoRepository.js` para executar `SELECT * FROM processos`.
@@ -105,13 +105,13 @@ Quando todas as Issues da Milestone atual estiverem em `Done`:
 ### Milestone 1 — Módulo A: Estrutura Organizacional (`secretarias`, `servidores`)
 **Objetivo:** Fechar 100% do CRUD de Secretarias e Servidores, estabelecendo o padrão limpo de páginas, formulários e confirmação de exclusão.
 
-- [ ] **M1-01 — CRUD completo de Secretarias no Backend (`RF-01`, `RF-03`, `RN-01`)**
+- [X] **M1-01 — CRUD completo de Secretarias no Backend (`RF-01`, `RF-03`, `RN-01`)**
   * CRUD (`findById`, `create`, `update` incluindo `secretario_titular_id`, e `remove`) já implementado em `secretariaRepository.js`, `secretariaService.js` e `routes/secretarias.js`.
   * Pendente: permitir `secretario_titular_id` ausente ou nulo para atender à atribuição opcional e remoção do titular previstas em `RF-03`.
-- [ ] **M1-02 — CRUD completo de Secretarias no Frontend (`RF-01`, `RF-03`)**
+- [X] **M1-02 — CRUD completo de Secretarias no Frontend (`RF-01`, `RF-03`)**
   * Expandir `useSecretariaStore.js` com `addSecretaria`, `editarSecretaria` e `deletarSecretaria`.
   * Criar `SecretariasPage`, `SecretariaPage`, `AdicionarSecretariaPage`, `EditarSecretariaPage` (com `<select>` de `servidores` para `secretario_titular_id`) e adicionar link na `NavBar.jsx`.
-- [ ] **M1-03 — Fechar pendências do CRUD de Servidores (`RF-02`, `UC-06`)**
+- [X] **M1-03 — Fechar pendências do CRUD de Servidores (`RF-02`, `UC-06`)**
   * Adicionar `GET /api/servidores/:id` no backend.
   * Substituir o `<input type="number">` de secretaria por `<select>` em `EditarServidorPage.jsx`.
   * Adicionar botão "Excluir" com confirmação e tratamento de erro `409` na `ServidorPage.jsx` e incluir filtro por secretaria na `TabelaServidores.jsx`.
