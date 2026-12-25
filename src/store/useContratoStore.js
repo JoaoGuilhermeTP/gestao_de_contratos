@@ -37,7 +37,7 @@ export const useContratoStore = create((set) => ({
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          ...novoContrato,
+          ...novoContrato, 
           prorrogavel: isProrrogavel,
         }),
       });

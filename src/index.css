@@ -839,6 +839,12 @@ td button:hover {
   border-color: var(--line-strong);
 }
 
+.button-secondary:hover {
+  color: var(--navy);
+  background: #eef7f5;
+  border-color: var(--teal);
+}
+
 .form-error {
   margin-top: -2px;
   color: var(--red);
