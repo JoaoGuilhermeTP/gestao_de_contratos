@@ -9,6 +9,7 @@ export default function Navbar() {
       <Link to="/fornecedores">Fornecedores</Link>
       <Link to="/documentos">Documentos</Link>
       <Link to="/servidores">Servidores</Link>
+      <Link to="/secretarias">Secretarias</Link>
     </nav>
   );
 }

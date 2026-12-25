@@ -26,6 +26,10 @@ import { useServidorStore } from "./store/useServidorStore";
 import { useSecretariaStore } from "./store/useSecretariaStore";
 import { useAtaStore } from "./store/useAtaStore";
 import { useProcedimentoStore } from "./store/useProcedimentoStore";
+import SecretariasPage from "./pages/SecretariasPage/SecretariasPage";
+import SecretariaPage from "./pages/SecretariasPage/SecretariaPage";
+import AdicionarSecretariaPage from "./pages/SecretariasPage/AdicionarSecretariaPage";
+import EditarSecretariaPage from "./pages/SecretariasPage/EditarSecretariaPage";
 
 function App() {
   const [isInitializing, setIsInitializing] = useState(true);
@@ -127,6 +131,18 @@ function App() {
           <Route
             path="/adicionar_servidor"
             element={<AdicionarServidorPage />}
+          />
+
+          {/* Secretarias */}
+          <Route path="/secretarias" element={<SecretariasPage />} />
+          <Route
+            path="/secretarias/editar/:id"
+            element={<EditarSecretariaPage />}
+          />
+          <Route path="/secretarias/:id" element={<SecretariaPage />} />
+          <Route
+            path="/adicionar_secretaria"
+            element={<AdicionarSecretariaPage />}
           />
 
           {/* Fallback 404 */}
