@@ -9,6 +9,12 @@ router.get("/", async (req, res) => {
   res.json(servidores);
 });
 
+// GET /api/servidores/:id
+router.get("/:id", async (req, res) => {
+  const servidor = await servidorService.buscarServidorPorId(req.params.id);
+  res.json(servidor);
+});
+
 // POST /api/servidores
 router.post("/", async (req, res) => {
   const novoServidor = await servidorService.criarServidor(req.body);
