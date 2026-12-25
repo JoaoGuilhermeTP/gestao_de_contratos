@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { useServidorStore } from "../store/useServidorStore.js";
+import { useSecretariaStore } from "../store/useSecretariaStore.js";
 
 const emptyServidor = {
   secretaria_id: "",
@@ -23,6 +24,7 @@ export default function EditarServidorPage() {
   const { id } = useParams();
   const servidores = useServidorStore((state) => state.servidores);
   const editarServidor = useServidorStore((state) => state.editarServidor);
+  const secretarias = useSecretariaStore((state) => state.secretarias);
   const servidor = servidores.find((item) => item.id === Number(id));
   const [editedState, setEditedState] = useState(null);
   const [errors, setErrors] = useState({});
@@ -92,13 +94,20 @@ export default function EditarServidorPage() {
         </div>
 
         <label>
-          ID da secretaria
-          <input
-            type="number"
-            min="1"
+          Secretaria do servidor
+          <select
             value={edited.secretaria_id || ""}
             onChange={(event) => updateField("secretaria_id", event.target.value)}
-          />
+          >
+            <option value="" disabled>
+              Selecione uma secretaria
+            </option>
+            {secretarias.map((secretaria) => (
+              <option key={secretaria.id} value={secretaria.id}>
+                {secretaria.sigla_secretaria} - {secretaria.nome_secretaria}
+              </option>
+            ))}
+          </select>
           {errors.secretaria_id && <span className="form-error">{errors.secretaria_id}</span>}
         </label>
 
